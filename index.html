@@ -5,186 +5,337 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generator Kartu BPJS dan MyPertamina</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body {
-            background: linear-gradient(135deg, #bf100a, #0514b9);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            font-family: 'Segoe UI', sans-serif;
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --primary-color: #007bff;
+            --success-color: #28a745;
+            --bpjs-color: #008542;
+            --pertamina-color: #ff0000;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.2);
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --card-bg: #2d2d2d;
+            --border-color: #404040;
+            --primary-color: #4dabf7;
+            --success-color: #51cf66;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: var(--border-color);
+            border: none;
             border-radius: 20px;
-            padding: 2rem;
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            width: 100%;
-            max-width: 900px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
         }
 
         .tab-button {
-            width: 50%;
-            border-radius: 10px 10px 0 0;
-            font-weight: bold;
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
         }
 
         .tab-button.active {
-            background-color: rgba(255, 255, 255, 0.4);
-            border-bottom: 2px solid #fff;
+            background: var(--primary-color);
+            color: white;
         }
 
         .tab-content {
             display: none;
-            padding-top: 1rem;
         }
 
         .tab-content.active {
             display: block;
         }
 
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
         .form-group {
-            margin-bottom: 1rem;
-        }
-
-        input[type="text"],
-        input[type="date"],
-        input[type="file"] {
-            background-color: rgba(255, 255, 255, 0.6);
-            border: none;
-            border-radius: 10px;
-            padding: 0.5rem 1rem;
-            width: 100%;
-        }
-
-        .button-container {
             display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
+            flex-direction: column;
         }
 
-        .generate-btn,
-        .download-btn {
+        label {
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        input {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
             flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .canvas-container {
+            text-align: center;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            background: var(--bg-color);
         }
 
         canvas {
-            width: 100%;
-            border-radius: 12px;
-            margin-top: 2rem;
-            border: 2px dashed rgba(255, 255, 255, 0.3);
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="glass-card">
-        <h2 class="text-center mb-4">Generator Kartu BPJS & MyPertamina</h2>
+    <div class="container">
+        <div class="header">
+            <h1>Generator Kartu BPJS & MyPertamina</h1>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
 
-        <div class="d-flex mb-3">
-            <button id="bpjs-tab" class="btn btn-light tab-button active">Kartu BPJS</button>
-            <button id="pertamina-tab" class="btn btn-light tab-button">Kartu MyPertamina</button>
+        <div class="tabs">
+            <button id="bpjs-tab" class="tab-button active">Kartu BPJS</button>
+            <button id="pertamina-tab" class="tab-button">Kartu MyPertamina</button>
         </div>
 
         <!-- BPJS Card Form -->
         <div id="bpjs-content" class="tab-content active">
-            <div class="row">
-                <div class="col-md-6 form-group">
+            <div class="form-grid">
+                <div class="form-group">
                     <label for="bpjs-nomor">Nomor Kartu:</label>
                     <input type="text" id="bpjs-nomor" placeholder="Masukkan nomor kartu">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="bpjs-nama">Nama:</label>
                     <input type="text" id="bpjs-nama" placeholder="Masukkan nama lengkap">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="bpjs-alamat">Alamat:</label>
                     <input type="text" id="bpjs-alamat" placeholder="Masukkan alamat lengkap">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="bpjs-tanggal">Tanggal Lahir:</label>
                     <input type="date" id="bpjs-tanggal">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="bpjs-nik">NIK:</label>
                     <input type="text" id="bpjs-nik" placeholder="Masukkan 16 digit NIK">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="bpjs-faskes">Faskes:</label>
                     <input type="text" id="bpjs-faskes" placeholder="Masukkan nama faskes">
                 </div>
             </div>
 
-            <div class="button-container">
-                <button id="generate-bpjs" class="btn btn-primary generate-btn">Generate Kartu BPJS</button>
-                <button id="download-bpjs" class="btn btn-success download-btn">Download Kartu</button>
+            <div class="button-group">
+                <button id="generate-bpjs" class="btn btn-primary">Generate Kartu BPJS</button>
+                <button id="download-bpjs" class="btn btn-success">Download Kartu</button>
             </div>
 
-            <canvas id="bpjs-canvas" width="1214" height="768"></canvas>
+            <div class="canvas-container">
+                <canvas id="bpjs-canvas" width="1214" height="768"></canvas>
+            </div>
         </div>
 
         <!-- MyPertamina Card Form -->
         <div id="pertamina-content" class="tab-content">
-            <div class="row">
-                <div class="col-md-6 form-group">
+            <div class="form-grid">
+                <div class="form-group">
                     <label for="pertamina-plat">Nomor Plat Kendaraan:</label>
                     <input type="text" id="pertamina-plat" placeholder="Masukkan nomor plat kendaraan">
                 </div>
-                <div class="col-md-6 form-group">
+                <div class="form-group">
                     <label for="pertamina-qr">Upload QR Code:</label>
                     <input type="file" id="pertamina-qr" accept="image/*">
                 </div>
             </div>
 
-            <div class="button-container">
-                <button id="generate-pertamina" class="btn btn-primary generate-btn">Generate Kartu MyPertamina</button>
-                <button id="download-pertamina" class="btn btn-success download-btn">Download Kartu</button>
+            <div class="button-group">
+                <button id="generate-pertamina" class="btn btn-primary">Generate Kartu MyPertamina</button>
+                <button id="download-pertamina" class="btn btn-success">Download Kartu</button>
             </div>
 
-            <canvas id="pertamina-canvas" width="1047" height="678"></canvas>
+            <div class="canvas-container">
+                <canvas id="pertamina-canvas" width="1047" height="678"></canvas>
+            </div>
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <script>
-        // Fungsi untuk membuat QR Code
+        // Theme toggle functionality
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const toggleBtn = document.querySelector('.theme-toggle');
+            toggleBtn.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            const toggleBtn = document.querySelector('.theme-toggle');
+            toggleBtn.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
         function generateQRCode(text, size) {
             const qr = document.createElement('canvas');
             qr.width = size;
             qr.height = size;
             const qrCtx = qr.getContext('2d');
 
-            // Simulasi QR code dengan kotak hitam
             qrCtx.fillStyle = 'white';
             qrCtx.fillRect(0, 0, size, size);
 
-            // Pola QR code sederhana
             qrCtx.fillStyle = 'black';
-
-            // Border luar
             qrCtx.fillRect(0, 0, size, 10);
             qrCtx.fillRect(0, 0, 10, size);
             qrCtx.fillRect(size - 10, 0, 10, size);
             qrCtx.fillRect(0, size - 10, size, 10);
 
-            // Kotak posisi
             qrCtx.fillRect(20, 20, 30, 30);
             qrCtx.fillRect(size - 50, 20, 30, 30);
             qrCtx.fillRect(20, size - 50, 30, 30);
 
-            // Kotak putih di dalam kotak posisi
             qrCtx.fillStyle = 'white';
             qrCtx.fillRect(30, 30, 10, 10);
             qrCtx.fillRect(size - 40, 30, 10, 10);
             qrCtx.fillRect(30, size - 40, 10, 10);
 
-            // Pola acak untuk simulasi data QR
             qrCtx.fillStyle = 'black';
             for (let i = 0; i < 20; i++) {
                 for (let j = 0; j < 20; j++) {
@@ -198,14 +349,12 @@
         }
 
         function generateBarcode(text, width = 300, height = 100) {
-            // Buat canvas
             const canvas = document.createElement('canvas');
             canvas.width = width;
             canvas.height = height;
 
-            // Gunakan JsBarcode buat generate barcode dari teks
             JsBarcode(canvas, text, {
-                format: "CODE128", // Bisa juga EAN13, UPC, dll
+                format: "CODE128",
                 lineColor: "#000",
                 width: 5,
                 height: height,
@@ -214,7 +363,7 @@
 
             return canvas;
         }
-        // Fungsi untuk memuat gambar dari URL
+
         function loadImage(src) {
             return new Promise((resolve, reject) => {
                 const img = new Image();
@@ -224,17 +373,14 @@
             });
         }
 
-        // Fungsi untuk menghasilkan kartu BPJS dengan template PNG
         async function generateBPJSCard() {
             const canvas = document.getElementById('bpjs-canvas');
             const ctx = canvas.getContext('2d');
 
-            // Data dari form
             const nomorKartu = document.getElementById('bpjs-nomor').value || '';
             const nama = document.getElementById('bpjs-nama').value || '';
             const alamat = document.getElementById('bpjs-alamat').value || '';
 
-            // Format tanggal DD-MM-YYYY
             let tanggal = document.getElementById('bpjs-tanggal').value;
             if (tanggal) {
                 const dateParts = tanggal.split('-');
@@ -247,28 +393,17 @@
             const faskes = document.getElementById('bpjs-faskes').value || '';
 
             try {
-                // Memuat template PNG
                 const templateImg = await loadImage('assets/bpjs_template.png');
-
-                // Bersihkan canvas
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                // Gambar template
                 ctx.drawImage(templateImg, 0, 0, canvas.width, canvas.height);
 
-                // Tambahkan data dinamis
                 ctx.fillStyle = 'black';
                 ctx.font = 'bold 30px Arial';
-
-                // Nomor Kartu
                 ctx.fillText(nomorKartu, 380, 332);
 
-                ctx.fillStyle = 'black';
-                ctx.font = ' 30px Arial';
-                // Nama
+                ctx.font = '30px Arial';
                 ctx.fillText(nama, 380, 372);
 
-                // Alamat (dengan penanganan multi-baris jika terlalu panjang)
                 const maxWidth = 600;
                 const words = alamat.split(' ');
                 let line = '';
@@ -283,23 +418,17 @@
                         ctx.fillText(line, 380, y);
                         line = words[i] + ' ';
                         y += 30;
-                        if (y > 472) break; // Batasi jumlah baris
+                        if (y > 472) break;
                     } else {
                         line = testLine;
                     }
                 }
                 ctx.fillText(line, 380, y);
 
-                // Tanggal Lahir
                 ctx.fillText(tanggal, 380, 492);
-
-                // NIK
                 ctx.fillText(nik, 380, 532);
-
-                // Faskes
                 ctx.fillText(faskes, 380, 572);
 
-                // Generate barcode jika nomor kartu diisi
                 if (nomorKartu) {
                     const barcode = generateBarcode(nomorKartu, 450, 50);
                     ctx.drawImage(barcode, 130, 210);
@@ -311,45 +440,30 @@
             }
         }
 
-        // Fungsi untuk menghasilkan kartu MyPertamina dengan template PNG
         async function generatePertaminaCard() {
             const canvas = document.getElementById('pertamina-canvas');
             const ctx = canvas.getContext('2d');
-
-            // Data dari form
             const platNomor = document.getElementById('pertamina-plat').value || '';
             const qrFileInput = document.getElementById('pertamina-qr');
 
             try {
-                // Memuat template PNG
                 const templateImg = await loadImage('assets/pertamina_template.png');
-
-                // Bersihkan canvas
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                // Gambar template
                 ctx.drawImage(templateImg, 0, 0, canvas.width, canvas.height);
 
-                // Tambahkan nomor plat
                 if (platNomor) {
                     ctx.fillStyle = 'white';
                     ctx.font = 'bold 60px Arial';
                     ctx.fillText(platNomor, 150, 325);
                 }
 
-                // Tambahkan QR code dari file yang diunggah atau generate jika tidak ada
                 if (qrFileInput.files && qrFileInput.files[0]) {
                     const qrFile = qrFileInput.files[0];
                     const qrURL = URL.createObjectURL(qrFile);
                     const qrImg = await loadImage(qrURL);
-
-                    // Gambar QR code yang diunggah
                     ctx.drawImage(qrImg, 650, 250, 250, 250);
-
-                    // Bersihkan URL objek untuk mencegah memory leak
                     URL.revokeObjectURL(qrURL);
                 } else if (platNomor) {
-                    // Generate QR code jika tidak ada file yang diunggah
                     const qrCode = generateQRCode(platNomor, 250);
                     ctx.drawImage(qrCode, 650, 250);
                 }
@@ -360,7 +474,6 @@
             }
         }
 
-        // Fungsi untuk mengunduh kartu sebagai gambar
         function downloadCard(canvasId, filename) {
             const canvas = document.getElementById(canvasId);
             const link = document.createElement('a');
@@ -369,50 +482,33 @@
             link.click();
         }
 
-        // Event listeners untuk tombol generate dan download
-        document.getElementById('generate-bpjs').addEventListener('click', generateBPJSCard);
-        document.getElementById('generate-pertamina').addEventListener('click', generatePertaminaCard);
-
-        document.getElementById('download-bpjs').addEventListener('click', function () {
-            downloadCard('bpjs-canvas', 'kartu_bpjs.png');
-        });
-
-        document.getElementById('download-pertamina').addEventListener('click', function () {
-            downloadCard('pertamina-canvas', 'kartu_pertamina.png');
-        });
-
-        // Tab switching functionality
-        document.getElementById('bpjs-tab').addEventListener('click', function () {
-            switchTab('bpjs');
-        });
-
-        document.getElementById('pertamina-tab').addEventListener('click', function () {
-            switchTab('pertamina');
-        });
-
         function switchTab(tabName) {
-            // Hide all tab contents
-            document.querySelectorAll('.tab-content').forEach(function (content) {
+            document.querySelectorAll('.tab-content').forEach(content => {
                 content.classList.remove('active');
             });
 
-            // Deactivate all tab buttons
-            document.querySelectorAll('.tab-button').forEach(function (button) {
+            document.querySelectorAll('.tab-button').forEach(button => {
                 button.classList.remove('active');
             });
 
-            // Activate selected tab and content
             document.getElementById(tabName + '-content').classList.add('active');
             document.getElementById(tabName + '-tab').classList.add('active');
         }
 
-        // Initialize date input with current date
-        const today = new Date();
-        const formattedDate = today.toISOString().substr(0, 10);
-        document.getElementById('bpjs-tanggal').value = formattedDate;
+        // Event listeners
+        document.getElementById('generate-bpjs').addEventListener('click', generateBPJSCard);
+        document.getElementById('generate-pertamina').addEventListener('click', generatePertaminaCard);
+        document.getElementById('download-bpjs').addEventListener('click', () => downloadCard('bpjs-canvas', 'kartu_bpjs.png'));
+        document.getElementById('download-pertamina').addEventListener('click', () => downloadCard('pertamina-canvas', 'kartu_pertamina.png'));
+        document.getElementById('bpjs-tab').addEventListener('click', () => switchTab('bpjs'));
+        document.getElementById('pertamina-tab').addEventListener('click', () => switchTab('pertamina'));
 
-        // Generate kartu default saat halaman dimuat
+        // Initialize
         window.addEventListener('load', function () {
+            loadTheme();
+            const today = new Date();
+            const formattedDate = today.toISOString().substr(0, 10);
+            document.getElementById('bpjs-tanggal').value = formattedDate;
             generateBPJSCard();
             generatePertaminaCard();
         });
